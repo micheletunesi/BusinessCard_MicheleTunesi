@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michele Tunesi - Business Card</title>
+    <style>
+        body {
+            background: #d8f5e0;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .main-container {
+            width: 100vw;
+            max-width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+        }
+        .card {
+            margin-top: 48px;
+            background-color: #fff;
+            background-image: url('images/paper_texture.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            border-radius: 0;
+            padding: 32px 40px;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            aspect-ratio: 3.5 / 2;
+            width: 420px;
+            max-width: 100vw;
+            position: relative;
+        }
+        .card-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 32px;
+        }
+        .logo {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #e0e0e0;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .photo {
+            width: 96px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #e0e0e0;
+            display: block;
+        }
+        .info {
+            display: flex;
+            flex-direction: column;
+        }
+        .lastname {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+            text-align: left;
+        }
+        .firstname {
+            display: none;
+        }
+        .phd {
+            font-size: 1rem;
+            font-style: italic;
+            color: #444;
+        }
+        .occupation {
+            font-size: 1.05rem;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+        .org {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        
+        .contact {
+            margin-bottom: 10px;
+        }
+        .contact a {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+        .org {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        .address {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .button-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 520px;
+            margin: 40px auto 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (max-width: 600px) {
+            .button-row {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+                max-width: 95vw;
+                padding: 0 4vw;
+            }
+            .custom-btn {
+                margin: 0;
+                width: 100%;
+                min-width: 0;
+            }
+        }
+        .custom-btn {
+            background: #1565c0;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex: 1 1 0;
+            margin: 0 4px;
+        }
+        .custom-btn:hover {
+            background: #104a8e;
+        }
+    </style>
+    <script type="module" src="cardInfo.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <div class="card">
+            <div class="card-left">
+                <img class="logo" id="logo-img" src="" alt="Politecnico di Torino Logo">
+                <img class="photo" id="profile-img" src="" alt="Profile Photo">
+            </div>
+            <div class="info">
+                <div class="lastname" id="lastname"></div>
+                <div class="occupation" id="occupation"></div>
+                <div class="org" id="department"></div>
+                <div class="org" id="organization"></div>
+                <div class="address" id="address"></div>
+                <div class="contact">
+                    <a id="email-link"></a><br>
+                    <a id="phone-link"></a>
+                </div>
+                <div class="website" id="website" style="margin-top:10px;"></div>
+            </div>
+        </div>
+        <div class="button-row">
+            <button class="custom-btn" id="download-png-btn">Download PNG</button>
+            <button class="custom-btn" id="download-vcard-btn">Download VCard</button>
+            <button class="custom-btn" id="open-cv-btn">Open CV Website</button>
+            <button class="custom-btn" id="open-scholar-btn">Open Google Scholar</button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module">
+    import { cardInfo } from './cardInfo.js';
+
+    // Populate card fields from cardInfo.js
+    document.getElementById('profile-img').src = cardInfo.profileImage;
+    document.getElementById('logo-img').src = cardInfo.logoImage;
+    document.getElementById('lastname').innerHTML = `<span style="font-weight:bold;text-transform:uppercase;">${cardInfo.lastName.toUpperCase()}</span> <span style="font-weight:normal;text-transform:none;">${cardInfo.firstName}</span>, <span class="phd" style="font-weight:normal;text-transform:none;">${cardInfo.title}</span>`;
+    document.getElementById('occupation').textContent = cardInfo.occupation;
+    document.getElementById('department').textContent = cardInfo.department;
+    document.getElementById('organization').textContent = cardInfo.organization;
+    document.getElementById('address').textContent = cardInfo.address;
+    document.getElementById('email-link').href = `mailto:${cardInfo.email}`;
+    document.getElementById('email-link').textContent = cardInfo.email;
+    document.getElementById('phone-link').href = cardInfo.phone ? `tel:${cardInfo.phone}` : '';
+    document.getElementById('phone-link').textContent = cardInfo.phone ? cardInfo.phone : '[Phone number]';
+    if (cardInfo.website && cardInfo.website.url && cardInfo.website.label) {
+        document.getElementById('website').innerHTML = `<a href="${cardInfo.website.url}" target="_blank">${cardInfo.website.label}</a>`;
+    } else {
+        document.getElementById('website').innerHTML = '';
+    }
+
+    // Download PDF using cardInfo fields
+    window.downloadPDF = function() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFont('helvetica','bold');
+        doc.setFontSize(18);
+        doc.text(`${cardInfo.lastName} ${cardInfo.firstName} ${cardInfo.title}`, 20, 30);
+        doc.setFont('helvetica','normal');
+        doc.setFontSize(13);
+        doc.text(cardInfo.occupation, 20, 40);
+        doc.text(cardInfo.department, 20, 50);
+        doc.text(cardInfo.organization, 20, 60);
+        doc.text(cardInfo.email, 20, 75);
+        if(cardInfo.phone) doc.text(cardInfo.phone, 20, 80);
+        doc.text(cardInfo.address, 20, 90);
+        doc.save(`${cardInfo.firstName}_${cardInfo.lastName}_Business_Card.pdf`);
+    }
+
+    // Download vCard using cardInfo fields
+    window.downloadVCF = function() {
+        // vCard fields:
+        // N: lastName;firstName;;; (last, first)
+        // FN: firstName lastName
+        // TITLE: occupation, title
+        // ORG: department;organization
+        // EMAIL: email
+        // TEL: phone
+        // ADR: address fields
+        const vcf = `BEGIN:VCARD\nVERSION:3.0\nN:${cardInfo.lastName};${cardInfo.firstName};;;\nFN:${cardInfo.firstName} ${cardInfo.lastName}\nTITLE:${cardInfo.occupation}${cardInfo.title ? ', ' + cardInfo.title : ''}\nORG:${cardInfo.department};${cardInfo.organization}\nEMAIL;type=INTERNET;type=WORK:${cardInfo.email}\n${cardInfo.phone ? `TEL;type=WORK,VOICE:${cardInfo.phone}\n` : ''}ADR;TYPE=WORK:;;${cardInfo.address};${cardInfo.city};;${cardInfo.zip};${cardInfo.country}\nEND:VCARD`;
+        const blob = new Blob([vcf], { type: 'text/vcard' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${cardInfo.firstName}_${cardInfo.lastName}.vcf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+        // Button event listeners
+        document.getElementById('download-png-btn').addEventListener('click', function() {
+            const card = document.querySelector('.card');
+            html2canvas(card, {backgroundColor: null, useCORS: true}).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `${cardInfo.firstName}_${cardInfo.lastName}_Business_Card.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+
+        document.getElementById('download-vcard-btn').addEventListener('click', function() {
+            window.downloadVCF();
+        });
+
+        document.getElementById('open-cv-btn').addEventListener('click', function() {
+            window.open('about:blank', '_blank');
+        });
+
+        document.getElementById('open-scholar-btn').addEventListener('click', function() {
+            window.open('https://scholar.google.com/citations?user=v11J4jsAAAAJ&hl=en', '_blank'); // Replace '#' with your Google Scholar link later
+        });
+    </script>
+</body>
+</html>
