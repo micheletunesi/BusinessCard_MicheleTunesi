@@ -18,6 +18,7 @@
         .main-container {
             width: 100vw;
             max-width: 100vw;
+            padding: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -38,8 +39,10 @@
             flex-direction: row;
             align-items: flex-start;
             aspect-ratio: 3.5 / 2;
-            width: 420px;
-            max-width: 100vw;
+            width: min(420px, 95vw);
+            max-width: 95vw;
+            margin-left: auto;
+            margin-right: auto;
             position: relative;
         }
         .card-left {
@@ -83,8 +86,7 @@
         }
         .phd {
             font-size: 1rem;
-            font-style: italic;
-            color: #444;
+            /* font-style and color removed to match name font */
         }
         .occupation {
             font-size: 1.05rem;
@@ -122,23 +124,30 @@
             align-items: center;
             gap: 24px;
             width: 100%;
-            max-width: 520px;
+            max-width: min(420px, 95vw);
             margin: 40px auto 0 auto;
-            padding: 0 16px;
+            padding: 0;
         }
 
         @media (max-width: 600px) {
+            .card {
+                width: 98vw;
+                max-width: 98vw;
+                padding: 16px 2vw;
+            }
             .button-row {
                 flex-direction: column;
                 gap: 12px;
                 align-items: stretch;
-                max-width: 95vw;
-                padding: 0 4vw;
+                max-width: 98vw;
+                width: 98vw;
+                padding: 0;
             }
             .custom-btn {
                 margin: 0;
                 width: 100%;
                 min-width: 0;
+                border-radius: 0;
             }
         }
         .custom-btn {
@@ -155,7 +164,7 @@
             margin: 0 4px;
         }
         .custom-btn:hover {
-            background: #104a8e;
+            background: #4b8e10;
         }
     </style>
     <script type="module" src="cardInfo.js"></script>
@@ -183,8 +192,8 @@
         <div class="button-row">
             <button class="custom-btn" id="download-png-btn">Download PNG</button>
             <button class="custom-btn" id="download-vcard-btn">Download VCard</button>
-            <button class="custom-btn" id="open-cv-btn">Open CV Website</button>
-            <button class="custom-btn" id="open-scholar-btn">Open Google Scholar</button>
+            <button class="custom-btn" id="open-cv-btn">CV Website</button>
+            <button class="custom-btn" id="open-scholar-btn">Google Scholar</button>
         </div>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
